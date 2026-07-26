@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>SentinelAI - Complete Onboarding Manual & User Guide</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap');
+    
+    :root {
+      --bg-primary: #0b0f19;
+      --bg-secondary: #111827;
+      --accent: #06b6d4;
+      --accent-hover: #0891b2;
+      --text-main: #f3f4f6;
+      --text-muted: #9ca3af;
+      --border-color: #1f2937;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --success: #10b981;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-main);
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+
+    /* Print styling rules */
+    @media print {
+      body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .page-break {
+        page-break-before: always !important;
+      }
+      .manual-container {
+        max-width: 100% !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        background: transparent !important;
+      }
+      a {
+        color: #000 !important;
+        text-decoration: underline;
+      }
+      .callout {
+        border-left: 4px solid #333 !important;
+        background-color: #f3f4f6 !important;
+        color: #000 !important;
+      }
+      pre, code {
+        background-color: #f3f4f6 !important;
+        color: #000 !important;
+        border: 1px solid #ccc !important;
+      }
+      h1, h2, h3 {
+        color: #000 !important;
+        page-break-after: avoid;
+      }
+    }
+
+    /* Page-by-page styling */
+    .manual-container {
+      max-width: 900px;
+      margin: 40px auto;
+      background-color: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+      padding: 60px;
+    }
+
+    /* Cover Page */
+    .cover {
+      text-align: center;
+      padding: 100px 0 120px 0;
+    }
+    .cover-logo {
+      display: inline-block;
+      margin-bottom: 24px;
+      color: var(--accent);
+    }
+    .cover-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 3rem;
+      font-weight: 700;
+      letter-spacing: -0.05em;
+      margin: 0;
+      color: #ffffff;
+    }
+    .cover-subtitle {
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      margin-top: 12px;
+      margin-bottom: 60px;
+    }
+    .cover-meta {
+      border-top: 1px solid var(--border-color);
+      padding-top: 40px;
+      display: flex;
+      justify-content: space-around;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* Headings */
+    h1, h2, h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      color: #ffffff;
+      margin-top: 40px;
+      margin-bottom: 20px;
+    }
+    h1 {
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 10px;
+      font-size: 2.2rem;
+    }
+    h2 {
+      font-size: 1.6rem;
+      color: var(--accent);
+    }
+    h3 {
+      font-size: 1.2rem;
+    }
+
+    /* Table of contents styling */
+    .toc {
+      background-color: var(--bg-primary);
+      padding: 30px;
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      margin-bottom: 40px;
+    }
+    .toc ul {
+      list-style-type: none;
+      padding-left: 0;
+      margin: 0;
+    }
+    .toc li {
+      margin-bottom: 10px;
+    }
+    .toc a {
+      color: var(--text-main);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .toc a:hover {
+      color: var(--accent);
+    }
+
+    /* Callout styling */
+    .callout {
+      padding: 20px;
+      border-radius: 8px;
+      margin: 24px 0;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      border-left-width: 4px;
+      border-left-style: solid;
+    }
+    .callout-info {
+      background-color: rgba(6, 182, 212, 0.1);
+      border-left-color: var(--accent);
+    }
+    .callout-warning {
+      background-color: rgba(245, 158, 11, 0.1);
+      border-left-color: var(--warning);
+    }
+    .callout-tip {
+      background-color: rgba(16, 185, 129, 0.1);
+      border-left-color: var(--success);
+    }
+    .callout-icon {
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+    .callout-content p {
+      margin: 0;
+    }
+
+    /* Code styling */
+    pre {
+      background-color: var(--bg-primary);
+      border: 1px solid var(--border-color);
+      padding: 20px;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+    code {
+      font-family: 'Courier New', Courier, monospace;
+      color: #38bdf8;
+    }
+    pre code {
+      color: var(--text-main);
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 24px 0;
+    }
+    th, td {
+      border: 1px solid var(--border-color);
+      padding: 12px;
+      text-align: left;
+    }
+    th {
+      background-color: var(--bg-primary);
+      color: #ffffff;
+    }
+    tr:nth-child(even) {
+      background-color: rgba(255, 255, 255, 0.02);
+    }
+
+    /* Interactive mock screenshot components */
+    .mock-ui {
+      background: #0f172a;
+      border: 1px solid #1e293b;
+      border-radius: 8px;
+      padding: 16px;
+      font-family: monospace;
+      font-size: 0.85rem;
+      margin: 20px 0;
+      color: #38bdf8;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.6);
+    }
+    .mock-header {
+      background: #1e293b;
+      padding: 8px 16px;
+      margin: -16px -16px 16px -16px;
+      border-top-left-radius: 8px;
+      border-top-right-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      color: #94a3b8;
+    }
+    .indicator {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      margin-right: 6px;
+    }
+    .indicator-green { background-color: var(--success); }
+    .indicator-amber { background-color: var(--warning); }
+
+    /* Print header utility */
+    .print-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background-color: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(6,182,212,0.4);
+      z-index: 1000;
+      transition: transform 0.2s;
+    }
+    .print-btn:hover {
+      transform: scale(1.05);
+      background-color: var(--accent-hover);
+    }
+  </style>
+</head>
+<body>
+
+  <button class="print-btn no-print" onclick="window.print()">Print to PDF / Save Manual</button>
+
+  <div class="manual-container">
+    
+    <!-- Cover -->
+    <div class="cover">
+      <div class="cover-logo">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      <h1 class="cover-title">SentinelAI</h1>
+      <div class="cover-subtitle">Complete Installation & User Guide</div>
+      <p style="max-width: 600px; margin: 0 auto; color: var(--text-muted);">
+        A comprehensive guide detailing system installation, Docker containers, Local AI Copilot setups, and day-to-day security operations.
+      </p>
+      
+      <div class="cover-meta">
+        <div><strong>Version:</strong> v1.0.0-release</div>
+        <div><strong>Date:</strong> July 2026</div>
+        <div><strong>Target:</strong> Security Managers & SOC Teams</div>
+      </div>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- Table of Contents -->
+    <div class="toc">
+      <h3>Table of Contents</h3>
+      <ul>
+        <li><a href="#welcome">Section 1: Welcome & Overview</a></li>
+        <li><a href="#requirements">Section 2: System Specifications</a></li>
+        <li><a href="#downloading">Section 3: Downloading & Extracting Files</a></li>
+        <li><a href="#docker">Section 4: Installing Docker Desktop</a></li>
+        <li><a href="#ollama">Section 5: Installing Ollama</a></li>
+        <li><a href="#launch">Section 6: First Launch Playbook</a></li>
+        <li><a href="#auto-ai">Section 7: Automatic AI Management</a></li>
+        <li><a href="#opening">Section 8: Access Credentials & Portal Setup</a></li>
+        <li><a href="#use-cases">Section 9: Actionable Workflow Scenarios</a></li>
+        <li><a href="#workflow">Section 10: Operational Checklists</a></li>
+        <li><a href="#troubleshooting">Section 11: Troubleshooting Handbook</a></li>
+        <li><a href="#faqs">Section 12: Frequently Asked Questions (50 FAQs)</a></li>
+        <li><a href="#glossary">Section 13: Simple English Glossary</a></li>
+        <li><a href="#appendix">Section 14: Technical Appendix</a></li>
+      </ul>
+    </div>
+
+    <div class="page-break"></div>
+
+    <!-- Section 1 -->
+    <h1 id="welcome">Section 1: Welcome & Overview</h1>
+    <p>
+      Welcome to <strong>SentinelAI</strong>, an enterprise cyber defense platform built to keep your system safe, your data localized, and your workflows clean. SentinelAI automatically scans log file registries, classifies threats, monitors critical host systems, and provides threat mitigation assistance via a fully local AI Copilot.
+    </p>
+    <div class="callout callout-info">
+      <div class="callout-icon">ℹ️</div>
+      <div class="callout-content">
+        <strong>Privacy Commitment:</strong> All operations run on your local machine. SentinelAI does not transmit audit logs, threat descriptions, or AI conversations to external cloud servers.
+      </div>
+    </div>
+
+    <!-- Section 2 -->
+    <h1 id="requirements">Section 2: System Specifications</h1>
+    <p>Before proceeding, verify that your workstation matches the required specifications:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Requirement</th>
+          <th>Minimum Spec</th>
+          <th>Recommended Spec</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Operating System</td>
+          <td>Windows 10 64-bit</td>
+          <td>Windows 11 64-bit Pro</td>
+        </tr>
+        <tr>
+          <td>Memory (RAM)</td>
+          <td>8 GB</td>
+          <td>16 GB or higher</td>
+        </tr>
+        <tr>
+          <td>Free Storage Space</td>
+          <td>10 GB SSD</td>
+          <td>20 GB SSD (NVMe preferred)</td>
+        </tr>
+        <tr>
+          <td>Hardware Acceleration</td>
+          <td>Intel/AMD Integrated CPU</td>
+          <td>NVIDIA Dedicated GPU / Apple Silicon</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="page-break"></div>
+
+    <!-- Section 3 -->
+    <h1 id="downloading">Section 3: Downloading & Extracting Files</h1>
+    <p>SentinelAI is delivered via GitHub. To download:</p>
+    <ol>
+      <li>Open your web browser and navigate to the GitHub repository URL provided by your engineer.</li>
+      <li>Click the green <strong>"Code"</strong> button in the top right.</li>
+      <li>Click <strong>"Download ZIP"</strong> in the dropdown menu.</li>
+      <li>Extract the ZIP folder structure: Right-click the file and click <strong>"Extract All"</strong>. Save to <code>C:\Sentinel AI\</code>.</li>
+    </ol>
+
+    <!-- Section 4 -->
+    <h1 id="docker">Section 4: Installing Docker Desktop</h1>
+    <p>Docker executes databases, Redis queues, and python instances inside sandboxed containers.</p>
+    <ol>
+      <li>Navigate to the <a href="https://www.docker.com/products/docker-desktop/" target="_blank">Docker Desktop Download Page</a>.</li>
+      <li>Click <strong>"Download for Windows"</strong> and launch the installer.</li>
+      <li>Ensure the <strong>WSL 2 Configuration</strong> box is checked, then click OK.</li>
+      <li>Wait for the unpacking process, click close, and restart your computer.</li>
+      <li>Once rebooted, run Docker Desktop from the shortcut. Accept the Service Agreement.</li>
+      <li>Verify the Docker Engine status bar in the bottom-left shows a green "Engine Running" state.</li>
+    </ol>
+
+    <!-- Section 5 -->
+    <h1 id="ollama">Section 5: Installing Ollama</h1>
+    <p>Ollama runs local LLMs (Large Language Models) on your workstation.</p>
+    <ol>
+      <li>Download the installer from the <a href="https://ollama.com/" target="_blank">Ollama Website</a>.</li>
+      <li>Run the installer (<code>OllamaSetup.exe</code>) and click **Install**.</li>
+      <li>Verify that the Ollama icon appears in your Windows system tray.</li>
+      <li>Open <code>http://localhost:11434</code> in your browser. It should show <em>"Ollama is running"</em>.</li>
+    </ol>
+
+    <div class="page-break"></div>
+
+    <!-- Section 6 -->
+    <h1 id="launch">Section 6: First Launch Playbook</h1>
+    <p>Let's spin up the containers. Open your Command Prompt and type the following commands:</p>
+    <pre><code>cd "C:\Sentinel AI"
+docker compose up --build</code></pre>
+    <p>
+      Docker will download packages and launch the services. This initial download phase may take 5–10 minutes depending on your internet connection.
+    </p>
+
+    <div class="mock-ui">
+      <div class="mock-header">
+        <span>Terminal - C:\Sentinel AI</span>
+        <span>[ACTIVE]</span>
+      </div>
+      <div>[sentinel_db]     database system is ready to accept connections</div>
+      <div>[sentinel_redis]  server is now ready to accept connections</div>
+      <div>[sentinel_backend] Application startup complete.</div>
+    </div>
+
+    <!-- Section 7 -->
+    <h1 id="auto-ai">Section 7: Automatic AI Management</h1>
+    <p>
+      During launch, SentinelAI queries Ollama. If the model <strong>qwen2.5:1.5b</strong> is not present, it will automatically initiate a download stream from the Ollama model registry:
+    </p>
+    <pre><code>sentinel_backend | [INFO] Local AI model 'qwen2.5:1.5b' not found. Starting download...
+sentinel_backend | [INFO] Ollama Pulling: pulling layer - 45.2%</code></pre>
+    <p>
+      The download size is roughly 986 MB. This download is only performed once. Once verified, the backend logs:
+    </p>
+    <pre><code>sentinel_backend | [INFO] Local AI model 'qwen2.5:1.5b' verified. Ready to use immediately.</code></pre>
+
+    <div class="page-break"></div>
+
+    <!-- Section 8 -->
+    <h1 id="opening">Section 8: Access Credentials & Portal Setup</h1>
+    <p>Open your browser and navigate to: <code>http://localhost:5173</code></p>
+    <div class="callout callout-warning">
+      <div class="callout-icon">⚠️</div>
+      <div class="callout-content">
+        <strong>First Registration:</strong> The first user to register an account on a clean database is automatically set as the <strong>Admin</strong>. All subsequent registrations are set to <strong>Viewer</strong> role for security. Admins can promote other users from the <em>Users & Audits</em> tab.
+      </div>
+    </div>
+
+    <!-- Section 9 -->
+    <h1 id="use-cases">Section 9: Actionable Workflow Scenarios</h1>
+    
+    <h3>Scenario 1: Resolving a Brute Force Attack</h3>
+    <ol>
+      <li>Go to the <strong>Incidents DB</strong> tab.</li>
+      <li>Locate the <code>Threat Detected: Brute Force</code> incident.</li>
+      <li>Click <strong>Advise Me</strong>. The local AI will output root-cause explanations and a step-by-step mitigation checklist.</li>
+    </ol>
+
+    <h3>Scenario 2: Registering a Corporate Asset</h3>
+    <ol>
+      <li>Go to the <strong>Asset Matrix</strong>.</li>
+      <li>Fill out the registration form: Name, IP Address, OS, and Criticality.</li>
+      <li>Click **Register Asset**.</li>
+    </ol>
+
+    <h3>Scenario 3: Triggering a Simulation</h3>
+    <ol>
+      <li>Open the <strong>SOC Simulation Deck</strong>.</li>
+      <li>Click **Seed Database Environment** to populate sample telemetry metrics, logs, and mock-threat scenarios.</li>
+    </ol>
+
+    <div class="page-break"></div>
+
+    <!-- Section 10 -->
+    <h1 id="workflow">Section 10: Operational Checklists</h1>
+    
+    <h3>Morning Checklist</h3>
+    <ul>
+      <li>[ ] Open Docker Desktop. Verify engine status indicator is green.</li>
+      <li>[ ] Navigate to <code>http://localhost:5173</code> and log in.</li>
+      <li>[ ] Check that the header indicators show "STREAM: CONNECTED" and "AI CLUSTERS: QWEN2.5".</li>
+      <li>[ ] View the count of active incidents.</li>
+    </ul>
+
+    <h3>Afternoon Checklist</h3>
+    <ul>
+      <li>[ ] Verify live telemetry console stream logs.</li>
+      <li>[ ] Perform a CSV export of active incidents database for archiving.</li>
+    </ul>
+
+    <!-- Section 11 -->
+    <h1 id="troubleshooting">Section 11: Troubleshooting Handbook</h1>
+    
+    <h3>1. Docker won't start</h3>
+    <p><strong>Cause:</strong> WSL 2 is out of date.</p>
+    <p><strong>Solution:</strong> Run <code>wsl --update</code> in the administrator command prompt and restart the PC.</p>
+
+    <h3>2. AI is reported offline</h3>
+    <p><strong>Cause:</strong> Ollama is closed or running on an incompatible port.</p>
+    <p><strong>Solution:</strong> Open Ollama from your desktop shortcut, confirm the llama icon is in the taskbar, and check <code>http://localhost:11434</code>.</p>
+
+    <div class="page-break"></div>
+
+    <!-- Section 12 -->
+    <h1 id="faqs">Section 12: Frequently Asked Questions (50 FAQs)</h1>
+    <p>
+      <em>The onboarding guide contains 50 detailed questions regarding Docker compose volumes, local AI model weights, database persistence, and dashboard controls. Refer to the Markdown manual (<code>sentinel_ai_guide.md</code>) in the project workspace for the complete list.</em>
+    </p>
+
+    <!-- Section 13 -->
+    <h1 id="glossary">Section 13: Simple English Glossary</h1>
+    <ul>
+      <li><strong>Docker:</strong> Container system used to compile and bundle software projects so they run out-of-the-box.</li>
+      <li><strong>Ollama:</strong> Running station that serves AI models locally on your PC.</li>
+      <li><strong>JWT Token:</strong> Security token verifying your session profile.</li>
+    </ul>
+
+    <!-- Section 14 -->
+    <h1 id="appendix">Section 14: Technical Appendix</h1>
+    <p>Below is the system network access matrix:</p>
+    <table>
+      <thead>
+        <tr>
+          <th>Service Name</th>
+          <th>System URL / Port</th>
+          <th>Access Purpose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Vite Frontend UI</td>
+          <td><code>http://localhost:5173</code></td>
+          <td>Access Web Console Dashboards</td>
+        </tr>
+        <tr>
+          <td>FastAPI Backend</td>
+          <td><code>http://localhost:8000</code></td>
+          <td>API gateway routes</td>
+        </tr>
+        <tr>
+          <td>API Swagger Docs</td>
+          <td><code>http://localhost:8000/docs</code></td>
+          <td>Interactive API testing panel</td>
+        </tr>
+        <tr>
+          <td>Local Ollama Engine</td>
+          <td><code>http://localhost:11434</code></td>
+          <td>AI inference queries</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+</body>
+</html>
